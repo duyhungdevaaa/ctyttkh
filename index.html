@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hệ thống nhập và lưu trữ thông tin khách hàng trực tiếp vào Google Sheets một cách nhanh chóng và bảo mật.">
+  <title>Customer Hub - Hệ Thống Lưu Trữ Thông Tin Khách Hàng</title>
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Mesh Gradients -->
+  <div class="mesh-gradient bg-1"></div>
+  <div class="mesh-gradient bg-2"></div>
+  <div class="mesh-gradient bg-3"></div>
+
+  <div class="app-container">
+    <!-- Main Card -->
+    <main class="main-card">
+      <header class="card-header">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <i class="fa-solid fa-users-gear"></i>
+          </div>
+          <span class="logo-text">Customer<span class="accent-text">Hub</span></span>
+        </div>
+        <h1>Lưu Thông Tin Khách Hàng</h1>
+        <p class="subtitle">Dán đoạn danh sách thông tin hoặc nhập thủ công để đồng bộ lên Google Sheets.</p>
+      </header>
+
+      <!-- Connection Status Banner -->
+      <div id="connectionStatus" class="status-banner status-warning">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>Chưa cấu hình Google Sheets URL. Hãy nhấn nút cài đặt bên dưới.</span>
+      </div>
+
+      <!-- Quick Paste Textarea -->
+      <div class="quick-paste-container">
+        <div class="quick-paste-header">
+          <h3><i class="fa-solid fa-bolt icon-bolt"></i> Dán Nhanh Thông Tin</h3>
+          <span class="badge">Tự động phân tích</span>
+        </div>
+        <p class="quick-paste-desc">Dán toàn bộ đoạn thông tin dạng danh sách vào ô dưới đây để điền form tự động.</p>
+        <div class="input-wrapper">
+          <textarea id="quickPasteInput" rows="5" placeholder="Dán văn bản thông tin khách hàng tại đây..."></textarea>
+          <span class="focus-border"></span>
+        </div>
+      </div>
+
+      <!-- Main Form -->
+      <form id="customerForm" class="customer-form" novalidate>
+        
+        <!-- Form Section: Thông tin cá nhân -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-solid fa-user-tie"></i> Thông tin cá nhân</h4>
+          
+          <div class="input-group">
+            <label for="fullName">Họ và tên <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="fullName" name="fullName" required>
+              <span class="focus-border"></span>
+            </div>
+            <span class="error-message" id="fullNameError">Vui lòng nhập họ và tên.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="phone">Số điện thoại <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="tel" id="phone" name="phone" required>
+                <span class="focus-border"></span>
+              </div>
+              <span class="error-message" id="phoneError">Số điện thoại 10 số không hợp lệ.</span>
+            </div>
+
+            <div class="input-group">
+              <label for="cccd">Số CCCD</label>
+              <div class="input-wrapper">
+                <input type="text" id="cccd" name="cccd">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="birthYear">Sinh năm</label>
+              <div class="input-wrapper">
+                <input type="number" id="birthYear" name="birthYear" min="1900" max="2100">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="email">Email</label>
+              <div class="input-wrapper">
+                <input type="email" id="email" name="email">
+                <span class="focus-border"></span>
+              </div>
+              <span class="error-message" id="emailError">Địa chỉ email chưa đúng định dạng.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section: Công việc & Thu nhập -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-solid fa-briefcase"></i> Nghề nghiệp & Thu nhập</h4>
+          
+          <div class="form-row">
+            <div class="input-group">
+              <label for="job">Nghề nghiệp</label>
+              <div class="input-wrapper">
+                <input type="text" id="job" name="job">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="income">Thu nhập</label>
+              <div class="input-wrapper">
+                <input type="text" id="income" name="income">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="workingAddress">Địa chỉ làm việc</label>
+            <div class="input-wrapper">
+              <input type="text" id="workingAddress" name="workingAddress">
+              <span class="focus-border"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section: Địa chỉ liên hệ -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-solid fa-map-location-dot"></i> Địa chỉ thường trú</h4>
+          <div class="input-group">
+            <label for="currentAddress">Địa chỉ hiện tại</label>
+            <div class="input-wrapper">
+              <input type="text" id="currentAddress" name="currentAddress">
+              <span class="focus-border"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section: Thiết bị & Khoản vay -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-solid fa-hand-holding-dollar"></i> Khoản vay & Tài sản</h4>
+          
+          <div class="form-row">
+            <div class="input-group">
+              <label for="asset">Tài sản (Thiết bị)</label>
+              <div class="input-wrapper">
+                <input type="text" id="asset" name="asset">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="loanAmount">Gói vay</label>
+              <div class="input-wrapper">
+                <input type="text" id="loanAmount" name="loanAmount">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="imei">Số IMEI</label>
+              <div class="input-wrapper">
+                <input type="text" id="imei" name="imei">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="icloud">iCloud</label>
+              <div class="input-wrapper">
+                <input type="text" id="icloud" name="icloud">
+                <span class="focus-border"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section: Hình ảnh đính kèm (Nhiều ảnh) -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-regular fa-image"></i> Tài liệu hình ảnh</h4>
+          <div class="input-group">
+            <label>Đính kèm ảnh (Có thể chọn nhiều ảnh, kéo thả hoặc nhấn Ctrl+V để dán)</label>
+            <div class="upload-container" id="uploadContainer">
+              <input type="file" id="imageInput" accept="image/*" class="file-input hidden" multiple>
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <i class="fa-solid fa-images upload-icon"></i>
+                <p class="upload-text">Kéo thả các file ảnh vào đây hoặc <span class="btn-browse-file">chọn nhiều file</span></p>
+                <p class="upload-limit">Hỗ trợ JPG, JPEG, PNG. Nhấn Ctrl+V để dán nhanh nhiều ảnh.</p>
+              </div>
+            </div>
+            <!-- Grid hiển thị danh sách các ảnh đã chọn -->
+            <div class="upload-preview-grid hidden" id="uploadPreviewGrid"></div>
+          </div>
+        </div>
+
+        <!-- Form Section: Phân loại & Ghi chú -->
+        <div class="form-section">
+          <h4 class="section-title"><i class="fa-solid fa-circle-info"></i> Thông tin bổ sung</h4>
+          
+          <div class="input-group">
+            <label for="customerType">Phân khúc khách hàng <span class="required">*</span></label>
+            <div class="input-wrapper select-wrapper">
+              <select id="customerType" name="customerType" required>
+                <option value="Khách thường" selected>Khách hàng thông thường</option>
+                <option value="Khách tiềm năng">Khách tiềm năng (Lead)</option>
+                <option value="Khách thân thiết">Khách hàng thân thiết (Loyal)</option>
+                <option value="Khách VIP">Khách hàng VIP</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+              <span class="focus-border"></span>
+            </div>
+            <span class="error-message" id="customerTypeError">Vui lòng chọn phân khúc.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="notes">Ghi chú thêm</label>
+            <div class="input-wrapper">
+              <textarea id="notes" name="notes" rows="3"></textarea>
+              <span class="focus-border"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="btnSubmit" class="btn-submit">
+          <span class="btn-text">Đồng Bộ Lên Sheet</span>
+          <span class="btn-spinner hidden">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Đang kết nối...
+          </span>
+        </button>
+
+      </form>
+    </main>
+  </div>
+
+  <!-- Settings Floating Button -->
+  <button id="btnOpenSettings" class="btn-settings-floating" title="Cấu hình Google Sheets URL">
+    <i class="fa-solid fa-gear"></i>
+  </button>
+
+  <!-- Settings Modal (Popup) -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2>
+          <i class="fa-solid fa-gears icon-accent"></i> Cấu hình Google Sheets
+        </h2>
+        <button id="btnCloseSettings" class="btn-close-modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Dán liên kết **Web App URL** nhận được từ Google Apps Script bên dưới để kích hoạt tính năng đồng bộ.</p>
+        
+        <div class="input-group">
+          <label for="sheetUrl">Google Web App URL</label>
+          <div class="input-wrapper">
+            <input type="url" id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <span class="focus-border"></span>
+          </div>
+          <span class="help-text">Nhận link này bằng cách chọn **Triển khai (Deploy)** -> **Tạo bản triển khai mới** trong Apps Script.</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnTestConnection" class="btn-secondary">Kiểm tra kết nối</button>
+          <button id="btnSaveSettings" class="btn-primary">Lưu cấu hình</button>
+        </div>
+
+        <div id="testResult" class="test-result-banner hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
